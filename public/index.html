@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burn After Reading - Secret Note & File Sharing</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="flame-icon">🔥</span>
+        <h1>Burn After Reading</h1>
+      </div>
+      <p class="tagline">Share self-destructing secret notes & files. Read once, burned forever.</p>
+    </header>
+
+    <!-- CREATE SECRET CARD -->
+    <section id="create-card" class="card">
+      <h2>Create Self-Destructing Secret</h2>
+      <form id="secret-form" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="secret-input">Secret Message (Optional if file attached)</label>
+          <textarea id="secret-input" rows="4" placeholder="Enter confidential note, password, API key, or secret message..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Attach Secret File (Optional - Max 10MB)</label>
+          <div class="file-dropzone" id="file-dropzone">
+            <input type="file" id="file-input" class="file-hidden-input">
+            <div class="dropzone-content" id="dropzone-prompt">
+              <span class="file-icon">📎</span>
+              <p>Click to select or drag & drop a file here</p>
+              <span class="file-hint">Images, PDF, ZIP, Code, Documents (Up to 10MB)</span>
+            </div>
+            <div class="dropzone-selected hidden" id="dropzone-selected">
+              <span class="file-icon">📄</span>
+              <div class="file-details">
+                <span id="file-name-text">filename.png</span>
+                <span id="file-size-text">1.2 MB</span>
+              </div>
+              <button type="button" id="remove-file-btn" class="btn-remove-file">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ttl-select">Self-Destruct Lifetime (Unread TTL)</label>
+          <select id="ttl-select">
+            <option value="3600">1 Hour</option>
+            <option value="86400" selected>24 Hours (1 Day)</option>
+            <option value="604800">7 Days</option>
+          </select>
+        </div>
+
+        <button type="submit" id="create-btn" class="btn btn-primary">
+          <span>🔥 Generate One-Time Link</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- RESULT CARD (AFTER CREATION) -->
+    <section id="result-card" class="card hidden">
+      <div class="success-banner">
+        <span class="icon">✨</span>
+        <h3>Secret Link Created!</h3>
+      </div>
+      <p class="instruction">Copy and send this link to your recipient. The moment they open it and reveal the secret, it will self-destruct permanently.</p>
+
+      <div class="link-box">
+        <input type="text" id="generated-link" readonly>
+        <button id="copy-link-btn" class="btn btn-secondary">Copy Link</button>
+      </div>
+
+      <div class="meta-info">
+        <p><strong>Token:</strong> <code id="token-display"></code></p>
+        <p><strong>Expires At:</strong> <span id="expires-display"></span></p>
+      </div>
+
+      <div class="action-row">
+        <a id="open-link-btn" href="#" target="_blank" class="btn btn-warning text-center">🔗 Open Recipient Link (Test Flow)</a>
+        <button id="create-another-btn" class="btn btn-outline">Create Another Secret</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Powered by Node.js, Express & Atomic Deletion Engine</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
