@@ -14,4 +14,8 @@ export const createSecretLimiter = rateLimit({
     status: 'fail',
     error: 'Too many secret creation requests from this IP. Please try again after 15 minutes.',
   },
+  keyGenerator: (req) => {
+    const ip = req.ip || req.headers['x-forwarded-for'] || req.connection.remoteAddress;
+    return String(ip || 'unknown');
+  },
 });
