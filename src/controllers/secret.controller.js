@@ -9,7 +9,11 @@ export async function createSecret(req, res, next) {
     const { secret, ttl } = req.body || {};
     const file = req.file;
 
-    const result = await secretService.createSecret(secret, file, ttl);
+    const host = req.get('host');
+    const protocol = req.protocol || (req.headers['x-forwarded-proto'] ? req.headers['x-forwarded-proto'].split(',')[0] : 'https');
+    const requestBaseUrl = host ? `${protocol}://${host}` : undefined;
+
+    const result = await secretService.createSecret(secret, file, ttl, requestBaseUrl);
 
     return res.status(201).json({
       status: 'success',

@@ -19,7 +19,7 @@ export class SecretService {
    * @param {object|null} fileMulter - Express Multer file object
    * @param {number} [ttlSeconds] - Custom TTL in seconds
    */
-  async createSecret(secretContent, fileMulter, ttlSeconds) {
+  async createSecret(secretContent, fileMulter, ttlSeconds, requestBaseUrl) {
     const hasSecret = secretContent && typeof secretContent === 'string' && secretContent.trim() !== '';
     const hasFile = fileMulter && fileMulter.buffer;
 
@@ -45,8 +45,8 @@ export class SecretService {
     const store = this.getStore();
     const result = await store.saveSecret(token, hasSecret ? secretContent.trim() : null, filePayload, effectiveTtl);
 
-    // FIX: retrievalUrl now points to the Web HTML Page for human recipients (/secret/:token)
-    const retrievalUrl = `${config.baseUrl}/secret/${token}`;
+    const baseUrl = requestBaseUrl || config.baseUrl;
+    const retrievalUrl = `${baseUrl.replace(/\/$/, '')}/secret/${token}`;
 
     return {
       token: result.token,
